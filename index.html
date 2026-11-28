@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d18" />
+    <meta name="description" content="Rabbit Hole — connect two distant things through one true link." />
+    <title>Rabbit Hole — Daily Descent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="world" aria-hidden="true">
+      <div class="cave-layer cave-back"></div>
+      <div class="cave-layer cave-mid"></div>
+      <div class="cave-layer cave-front"></div>
+      <div class="dust" id="dust"></div>
+      <div class="lantern lantern-left"><span></span></div>
+      <div class="lantern lantern-right"><span></span></div>
+      <div class="rabbit" id="rabbit">
+        <i class="ear ear-a"></i><i class="ear ear-b"></i><i class="head"></i><i class="body"></i><i class="tail"></i>
+      </div>
+      <div class="tunnel-lines"></div>
+    </div>
+
+    <div class="crt" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="pixel-button icon-button" id="menuButton" aria-label="Open menu">☰</button>
+      <a class="brand" href="#" data-route="home" aria-label="Rabbit Hole home">
+        <span class="brand-mark">⌄</span>
+        <span>RABBIT//HOLE</span>
+      </a>
+      <div class="top-actions">
+        <button class="pixel-button icon-button" id="soundButton" aria-label="Toggle sound">♪</button>
+        <button class="pixel-button icon-button" id="settingsButton" aria-label="Open settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="app" class="app-shell">
+      <section class="screen active" id="homeScreen" data-screen="home">
+        <div class="hero-copy">
+          <p class="eyebrow">TRANSMISSION 001 // OPEN CHANNEL</p>
+          <h1 class="glitch" data-text="RABBIT HOLE">RABBIT HOLE</h1>
+          <p class="tagline">Connect two distant things through <strong>one true link.</strong></p>
+          <div class="mission-line">
+            <span class="signal-dot"></span>
+            <span>One daily puzzle. Infinite strange connections.</span>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card featured" data-action="daily">
+            <span class="card-kicker">TODAY'S SIGNAL</span>
+            <span class="card-icon">◆</span>
+            <strong>DAILY DESCENT</strong>
+            <small>One scored attempt</small>
+          </button>
+          <button class="mode-card" data-action="endless">
+            <span class="card-kicker">NO BOTTOM</span>
+            <span class="card-icon">∞</span>
+            <strong>ENDLESS TUNNELS</strong>
+            <small>Practice without limits</small>
+          </button>
+          <button class="mode-card party" data-action="party">
+            <span class="card-kicker">2–10 PLAYERS</span>
+            <span class="card-icon rabbit-icon">♞</span>
+            <strong>BURROW PARTY</strong>
+            <small>Last mind standing</small>
+          </button>
+        </div>
+
+        <div class="home-footer-stats">
+          <span><b id="homeStreak">0</b> DAY STREAK</span>
+          <span><b id="homeSolved">0</b> HOLES SOLVED</span>
+          <span><b id="homeBest">—</b> BEST RARITY</span>
+        </div>
+      </section>
+
+      <section class="screen" id="gameScreen" data-screen="game">
+        <div class="game-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" id="gameModeLabel">DAILY DESCENT</p>
+              <h2 id="puzzleNumber">SIGNAL #001</h2>
+            </div>
+            <div class="timer-chip"><span id="timer">00:00</span></div>
+          </div>
+
+          <div class="depth-meter" aria-label="Puzzle progress">
+            <span class="active"></span><span></span><span></span>
+          </div>
+
+          <div class="connection-board">
+            <article class="endpoint endpoint-a">
+              <span>ORIGIN</span>
+              <h3 id="startNode">SPIDER-MAN</h3>
+            </article>
+
+            <div class="link-input-wrap">
+              <span class="wire wire-top"></span>
+              <label for="linkInput">THE MISSING LINK</label>
+              <input id="linkInput" autocomplete="off" spellcheck="false" placeholder="Type anything that truly connects them…" />
+              <div class="suggestions" id="suggestions" role="listbox"></div>
+              <span class="wire wire-bottom"></span>
+            </div>
+
+            <article class="endpoint endpoint-b">
+              <span>DESTINATION</span>
+              <h3 id="endNode">DUNE</h3>
+            </article>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="submitAnswer">VERIFY CONNECTION</button>
+            <button class="text-button" id="skipPuzzle">Give me another tunnel</button>
+          </div>
+
+          <div class="status-console" id="statusConsole" aria-live="polite">
+            <span class="console-cursor">■</span>
+            <span id="consoleText">Awaiting your connection.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="resultScreen" data-screen="result">
+        <div class="result-panel">
+          <p class="eyebrow">CONNECTION VERIFIED</p>
+          <div class="result-burst" id="resultBurst">VALID</div>
+          <h2 id="resultTitle">You found a rare tunnel.</h2>
+          <div class="score-orbit">
+            <div class="score-core"><strong id="resultScore">842</strong><span>POINTS</span></div>
+            <div class="orbit-label rarity"><b id="rarityPercent">TOP 8%</b><span>RARITY</span></div>
+            <div class="orbit-label speed"><b id="speedBonus">+120</b><span>SPEED</span></div>
+            <div class="orbit-label original"><b id="originalBonus">+200</b><span>ORIGINAL</span></div>
+          </div>
+          <div class="receipt" id="receipt"></div>
+          <div class="result-actions">
+            <button class="primary-button" id="shareResult">SHARE THE TUNNEL</button>
+            <button class="secondary-button" id="playAgain">PRACTICE AGAIN</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="partyScreen" data-screen="party">
+        <div class="party-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">LIVE FREQUENCY</p><h2>BURROW PARTY</h2></div>
+            <span class="live-chip"><i></i> LOBBY ONLINE</span>
+          </div>
+          <div class="party-columns">
+            <div class="party-card">
+              <h3>CREATE A BURROW</h3>
+              <p>Host an elimination room for up to 10 minds.</p>
+              <label>YOUR CALLSIGN<input id="hostName" maxlength="18" placeholder="Guest Rabbit" /></label>
+              <label>MAX PLAYERS<select id="maxPlayers"><option>4</option><option>6</option><option>8</option><option selected>10</option></select></label>
+              <button class="primary-button" id="createRoom">GENERATE ROOM CODE</button>
+            </div>
+            <div class="party-card">
+              <h3>JOIN A SIGNAL</h3>
+              <p>No account needed. Bring a name and a room code.</p>
+              <label>YOUR CALLSIGN<input id="joinName" maxlength="18" placeholder="Guest Rabbit" /></label>
+              <label>ROOM CODE<input id="roomCodeInput" maxlength="6" placeholder="RBT404" /></label>
+              <button class="secondary-button" id="joinRoom">ENTER BURROW</button>
+            </div>
+          </div>
+          <div class="lobby hidden" id="lobby">
+            <div class="lobby-code"><span>ROOM CODE</span><strong id="lobbyCode">RBT404</strong><button id="copyRoom">COPY</button></div>
+            <div class="player-grid" id="playerGrid"></div>
+            <div class="lobby-note"><span class="signal-dot"></span> Browser lobby prototype. Realtime room syncing connects when the production backend is attached.</div>
+            <button class="primary-button" id="startParty">START ELIMINATION</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="archiveScreen" data-screen="archive">
+        <div class="archive-panel">
+          <div class="panel-head"><div><p class="eyebrow">LOCAL RECORD</p><h2>YOUR ARCHIVE</h2></div><button class="secondary-button small" id="syncButton">SYNC PROGRESS</button></div>
+          <div class="archive-stats" id="archiveStats"></div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-head"><div><span class="eyebrow">RABBIT//HOLE</span><h2>MAIN TERMINAL</h2></div><button class="pixel-button icon-button" id="closeDrawer">×</button></div>
+      <nav>
+        <button data-route="home"><span>⌂</span><b>HOME</b><small>Return to the mouth</small></button>
+        <button data-action="daily"><span>◆</span><b>DAILY DESCENT</b><small>Today's shared puzzle</small></button>
+        <button data-action="endless"><span>∞</span><b>ENDLESS TUNNELS</b><small>Open practice</small></button>
+        <button data-action="party"><span>♞</span><b>BURROW PARTY</b><small>2–10 player elimination</small></button>
+        <button data-route="archive"><span>↺</span><b>ARCHIVE</b><small>Your solved tunnels</small></button>
+      </nav>
+      <div class="drawer-purchase">
+        <span>AD-FREE SIGNAL</span>
+        <strong>REMOVE ADS FOREVER</strong>
+        <small>One payment. Every device after sync.</small>
+        <button id="openUpgrade">$5 ONE-TIME</button>
+      </div>
+    </aside>
+    <button class="drawer-scrim" id="drawerScrim" aria-label="Close menu"></button>
+
+    <section class="ad-slot" id="adSlot">
+      <span class="ad-label">ADVERTISEMENT</span>
+      <div class="fake-ad"><b>THE LANTERN CO.</b><span>Stop guessing in the dark.</span></div>
+      <button id="adUpgrade">REMOVE ADS · $5</button>
+    </section>
+
+    <dialog id="settingsDialog" class="modal">
+      <form method="dialog">
+        <div class="modal-head"><div><span class="eyebrow">SYSTEM</span><h2>SETTINGS</h2></div><button value="cancel" class="pixel-button icon-button">×</button></div>
+        <label class="toggle-row"><span><b>SOUND FX</b><small>Clicks, signals and success tones</small></span><input type="checkbox" id="soundToggle" checked /></label>
+        <label class="toggle-row"><span><b>CRT EFFECT</b><small>Scanlines and chromatic glow</small></span><input type="checkbox" id="crtToggle" checked /></label>
+        <label class="toggle-row"><span><b>REDUCE MOTION</b><small>Calmer cave movement</small></span><input type="checkbox" id="motionToggle" /></label>
+        <button class="secondary-button full" value="cancel">SAVE & CLOSE</button>
+      </form>
+    </dialog>
+
+    <dialog id="upgradeDialog" class="modal upgrade-modal">
+      <form method="dialog">
+        <div class="upgrade-rabbit">◖</div>
+        <p class="eyebrow">CLEAN FREQUENCY</p>
+        <h2>LOSE THE ADS.<br />KEEP THE HOLE.</h2>
+        <p>One <strong>$5 payment</strong> removes ads forever. Your purchase follows your account when cloud sync is connected.</p>
+        <ul><li>No banner ads</li><li>Supports new puzzle packs</li><li>Permanent unlock</li></ul>
+        <button type="button" class="primary-button" id="checkoutButton">UNLOCK FOR $5</button>
+        <button value="cancel" class="text-button">Not now</button>
+        <small class="checkout-note" id="checkoutNote">Secure checkout wiring is ready for a production Stripe link.</small>
+      </form>
+    </dialog>
+
+    <dialog id="syncDialog" class="modal">
+      <form method="dialog">
+        <div class="modal-head"><div><span class="eyebrow">CROSS-DEVICE</span><h2>SYNC YOUR HOLE</h2></div><button value="cancel" class="pixel-button icon-button">×</button></div>
+        <p>Your guest progress already lives in this browser. Connect an account later to merge it across devices.</p>
+        <button type="button" class="secondary-button full" id="googleSignIn">CONTINUE WITH GOOGLE</button>
+        <label>EMAIL<input type="email" id="syncEmail" placeholder="you@example.com" /></label>
+        <button type="button" class="primary-button full" id="emailSignIn">EMAIL ME A MAGIC LINK</button>
+        <small id="syncNote">Authentication activates when the production backend is connected.</small>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
